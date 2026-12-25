@@ -1,0 +1,70 @@
+/* ==========================================================
+   PALETAS DE CAMPANHA - mexa só aqui para mudar as cores
+   Para trocar: no começo do index.html, na linha <html ...>,
+   escreva data-campanha="azul" (ou rosa, verde, roxo,
+   amarelo, vermelho, laranja). Se apagar, vale o padrao.
+   Cada paleta tem 5 cores:
+   --bg    fundo da pagina
+   --tx    cor do texto
+   --card  fundo dos quadros e do formulario
+   --pri   cor principal (botoes, linhas)
+   --sun   cor de destaque (faixa e bordas)
+   ========================================================== */
+
+/* PADRAO DuoVets (rosa e vinho) */
+:root{--bg:#fdf4f6;--tx:#4a1526;--card:#ffffff;--pri:#b03a5e;--sun:#f6b8c8;--on:#ffffff;--faixa-tx:#4a1526}
+
+/* Outubro Rosa / Dia da Mulher */
+[data-campanha="rosa"]{--bg:#fff0f5;--tx:#5a1033;--card:#ffffff;--pri:#d6336c;--sun:#ffc2d9;--faixa-tx:#5a1033}
+/* Novembro Azul / Dia do Cachorro */
+[data-campanha="azul"]{--bg:#eef6ff;--tx:#0f2a4a;--card:#ffffff;--pri:#1c6fd1;--sun:#a9d0ff;--faixa-tx:#0f2a4a}
+/* Setembro Verde / Dia do Meio Ambiente */
+[data-campanha="verde"]{--bg:#f0f9f1;--tx:#12361c;--card:#ffffff;--pri:#2a8a45;--sun:#b5e5c0;--faixa-tx:#12361c}
+/* Setembro Amarelo */
+[data-campanha="amarelo"]{--bg:#fffbea;--tx:#3d3000;--card:#ffffff;--pri:#b88700;--sun:#ffe27a;--faixa-tx:#3d3000}
+/* Janeiro Branco / Agosto Lilas / Dia da Mulher alternativo */
+[data-campanha="roxo"]{--bg:#f6f0ff;--tx:#2e1650;--card:#ffffff;--pri:#7a3fd1;--sun:#d9c2ff;--faixa-tx:#2e1650}
+/* Dezembro Vermelho / Natal */
+[data-campanha="vermelho"]{--bg:#fff1f0;--tx:#4a0f0f;--card:#ffffff;--pri:#c62828;--sun:#ffc5c0;--faixa-tx:#4a0f0f}
+/* Outubro (Dia das Criancas) / Halloween */
+[data-campanha="laranja"]{--bg:#fff5eb;--tx:#4a2200;--card:#ffffff;--pri:#d9640a;--sun:#ffd0a1;--faixa-tx:#4a2200}
+
+/* Modo escuro automatico: escurece qualquer paleta acima */
+@media(prefers-color-scheme:dark){:root,:root[data-campanha]{--bg:#17110f;--tx:#f5ecea;--card:#2a1d1a}}
+
+/* ========================= FIM DAS PALETAS ========================= */
+
+:root{--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 Figtree,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;max-width:13ch}
+h2{font-size:2rem;margin-bottom:24px}
+section,header,nav,footer{padding:48px max(20px,calc(50% - 480px))}
+nav{display:flex;flex-wrap:wrap;gap:12px;font-size:15px;padding-block:16px;align-items:center}
+nav b{margin-right:auto;font:800 1.4rem 'Bricolage Grotesque',sans-serif}
+a{color:inherit}
+.btn{display:inline-block;background:var(--pri);color:var(--on);border:0;border-radius:40px;padding:13px 24px;font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer}
+header p{max-width:46ch;margin:20px 0 28px}
+.faixa{background:var(--sun);color:var(--faixa-tx);padding-block:20px;font-weight:600}
+dl div{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 32px;padding:22px 0;border-top:2px solid var(--pri)}
+dt{font:800 1.4rem 'Bricolage Grotesque',sans-serif}
+form{display:grid;gap:14px;max-width:460px;background:var(--card);padding:24px;border-radius:20px}
+input,select{width:100%;padding:12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--pri);border-radius:10px}
+.planos ul{list-style:none;padding:0;display:grid;gap:12px;max-width:460px}
+.planos li{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-radius:18px;background:var(--card);border:2px solid var(--sun)}
+.planos li b{font:800 1.3rem 'Bricolage Grotesque',sans-serif}
+.planos li a{font-size:.95rem}
+
+/* Topo: texto de um lado, foto do outro */
+header{display:grid;grid-template-columns:1fr minmax(0,360px);gap:40px;align-items:center}
+.foto{display:block;width:100%;border-radius:180px 180px 16px 16px}
+/* No celular a foto vai para baixo do texto */
+@media(max-width:720px){header{grid-template-columns:1fr}.foto{max-width:360px}}
+
+/* Rodapé */
+footer{display:flex;flex-direction:column;align-items:center;gap:8px;padding-block:14px;border-top:1px solid var(--sun);font-size:.8rem;text-align:center}
+.botoes{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.botoes a{text-decoration:none}
+.botoes a:hover{text-decoration:underline}
